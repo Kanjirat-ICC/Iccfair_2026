@@ -187,7 +187,7 @@ async function dashboard(msg = '', isErr = false) {
 .split{display:inline-flex;gap:6px;align-items:center;background:#2a1f8f;border-radius:10px;padding:4px 8px}.split img{height:56px;max-width:110px;object-fit:contain}.split small{color:#fff;font-size:.75em}
 .msg.err{background:#fff0f0;border-color:#e99}input[type=text].nm,.add input[type=text]{width:260px;padding:6px 8px;border:2px solid #ddd;border-radius:8px;font-family:inherit}
 </style></head><body><div class="wrap">
-<div class="row" style="justify-content:space-between"><div><h1>Lucky Spin — หลังบ้าน</h1><div class="sub">${esc(CFG.pageTitle)} · ${esc(CFG.dateText)} · ที่เก็บข้อมูล: ${store.kind}</div></div>
+<div class="row" style="justify-content:space-between"><div><h1>Lucky Spin — หลังบ้าน</h1><div class="sub">${[CFG.pageTitle, CFG.dateText].filter(Boolean).map(esc).join(' · ')} · ที่เก็บข้อมูล: ${store.kind}</div></div>
 <div class="row"><a class="btn" href="/admin/export.csv">⬇ Export CSV</a><a class="btn ghost" href="/admin">รีเฟรช</a><a class="btn danger" href="/admin/logout">ออกจากระบบ</a></div></div>
 ${msg ? `<div class="msg${isErr ? ' err' : ''}">${esc(msg)}</div>` : ''}
 <div class="cards"><div class="card">ผู้เล่นทั้งหมด<b>${plays.length}</b></div><div class="card">รางวัลคงเหลือรวม<b>${remain}</b></div>
