@@ -430,6 +430,7 @@
             </div>
         </div>
         <div class="btn-area">
+            <div class="spin-hint">กดปุ่มหมุนวงล้อ</div>
             <button id="spinBtn" onclick="spin()" disabled>กดหมุนเลย!&ensp;🎯</button>
             <div id="spinCount">หมุนไปแล้ว: <span id="countNum">0</span> ครั้ง</div>
         </div>
@@ -475,7 +476,7 @@ const PORTRAIT = window.innerHeight > window.innerWidth;
 const SIZE = (() => {
     const vw = window.innerWidth, vh = window.innerHeight;
     const NARROW = vw <= 520, SHORT = !(vh > vw) && vh <= 520;    /* SHORT = มือถือแนวนอน */                                     /* มือถือ: ให้วงล้อใหญ่เป็นหลัก */
-    const RING = (NARROW || SHORT) ? 36 : 64, BTN = NARROW ? 84 : SHORT ? 62 : 100;                                   /* ไฟรอบวงล้อ / ปุ่ม + ระยะห่าง */
+    const RING = (NARROW || SHORT) ? 36 : 64, BTN = (NARROW ? 84 : SHORT ? 62 : 100) + (SHORT ? 30 : 46);   /* + บรรทัด "กดปุ่มหมุนวงล้อ" */                                   /* ไฟรอบวงล้อ / ปุ่ม + ระยะห่าง */
     if (PORTRAIT) {
         const titleH = document.querySelector('.col-left')?.offsetHeight || 0;
         const gap = NARROW ? 50 : Math.min(70, Math.max(30, vh * 0.05));          /* ระยะห่างหัวข้อ-วงล้อ (.main-layout gap) */
@@ -560,6 +561,13 @@ let centerShake = 0, shakePhase = 0;
 ════════════════════════════════════════════════════════════ */
 let angle = 0;   /* set properly in initWheel() */
 
+const _silCache = new Map();
+function whiteSilhouette(img){
+    if (_silCache.has(img)) return _silCache.get(img);
+    const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
+    const x = c.getContext('2d'); x.drawImage(img, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+    _silCache.set(img, c); return c;
+}
 function roundRect(x,y,w,h,r){
     ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
     ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
@@ -628,7 +636,11 @@ function drawWheel(){
 
         if(logo && lay.logo){
             const L = lay.logo;
+            /* ขอบขาวรอบโลโก้ ให้อ่านชัดทั้งบนช่องชมพูและน้ำเงิน */
+            const sil = whiteSilhouette(logo), o = Math.max(1.5, L.h * 0.07);
             ctx.shadowColor='rgba(10,4,60,.45)'; ctx.shadowBlur=6; ctx.shadowOffsetY=2;
+            for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; ctx.drawImage(sil, -L.w/2 + Math.cos(a)*o, -L.r1 + Math.sin(a)*o, L.w, L.h); }
+            ctx.shadowColor='transparent'; ctx.shadowBlur=0; ctx.shadowOffsetY=0;
             ctx.drawImage(logo, -L.w/2, -L.r1, L.w, L.h);
             ctx.shadowColor='transparent'; ctx.shadowBlur=0; ctx.shadowOffsetY=0;
         }
@@ -894,6 +906,18 @@ function launchConfetti(){
             }
         }
         return apply([], 120);
+    }
+    /* จอแนวตั้ง + ภาพกลุ่ม: วางใต้ปุ่ม ใช้พื้นที่ว่างด้านล่าง ตัวใหญ่ชัด */
+    if (run.dataset.ar) {
+        const layout = document.querySelector('.main-layout');
+        document.querySelector('.col-right').appendChild(run);
+        run.className = 'runner below-btn';
+        apply([], 0);
+        const prevMin = layout.style.minHeight; layout.style.minHeight = '0px';
+        const contentH = layout.offsetHeight; layout.style.minHeight = prevMin;
+        const H = Math.min(window.innerWidth <= 520 ? 230 : 320, window.innerHeight - contentH - 20, (window.innerWidth - 24) / AR.lead);
+        if (H >= 90) return apply([], H);
+        run.style.setProperty('display', 'none', 'important'); return;   /* จอเตี้ย: ไม่มีที่ ซ่อนดีกว่าตัวเล็กเบียดปุ่ม */
     }
     /* จอแนวตั้ง/แคบ: วิ่งอยู่ข้างปุ่มหมุน */
     document.querySelector('.btn-area').appendChild(run);

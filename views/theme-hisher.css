@@ -497,3 +497,20 @@ body{
   .light-dot{ width:8px !important; height:8px !important; }
   .pointer-wrap{ top:-30px !important; } .pointer-head{ border-left-width:18px !important; border-right-width:18px !important; border-top-width:38px !important; }
 }
+
+/* ═════════ UX รอบ 2 ═════════ */
+/* 1) ตุ๊กตาใต้ปุ่ม (จอแนวตั้ง) */
+.runner.below-btn{ position:relative !important; right:auto !important; bottom:auto !important; justify-content:center; margin-top:6px; width:100%; }
+.runner.below-btn .lead img{ filter:drop-shadow(0 10px 14px rgba(10,22,48,.45)); }
+/* 2) ลูกศรสั้นลง ปลายหยุดที่ขอบวงล้อ ไม่บังโลโก้ช่องบนสุด */
+.pointer-wrap{ --ph:36px; flex-direction:column-reverse !important; top:calc(4px - var(--ph) - 9px) !important; }
+.pointer-head{ border-left-width:calc(var(--ph) * .5) !important; border-right-width:calc(var(--ph) * .5) !important; border-top-width:var(--ph) !important; }
+.pointer-base{ width:14px !important; height:14px !important; margin:0 0 -5px !important; }
+@media (max-width:520px){ .pointer-wrap{ --ph:30px; } }
+@media (orientation: landscape) and (max-height:520px){ .pointer-wrap{ --ph:26px; } }
+/* 3) คำแนะนำเหนือปุ่ม */
+.spin-hint{ color:#fff; font-weight:500; font-size:clamp(.9em,1.6vw,1.05em); letter-spacing:.02em; opacity:.92; text-shadow:0 2px 6px rgba(10,22,48,.5); margin-bottom:-2px; }
+.btn-area:has(#spinBtn:disabled) .spin-hint{ visibility:hidden; }
+@media (orientation: landscape) and (max-height:520px){ .spin-hint{ font-size:.82em; } }
+.btn-area{ margin-top:26px !important; }                      /* เว้นจากฐานวงล้อ ให้คำแนะนำไม่ทับ */
+@media (orientation: landscape) and (max-height:520px){ .btn-area{ margin-top:16px !important; } }
