@@ -76,6 +76,8 @@ const vars = {
     ? `<div class="date-circle"><div class="date-num">${esc(CFG.dateNum || '')}</div><div class="date-month">${esc(CFG.dateMonth || '')}</div><div class="date-venue">${(CFG.venueLines || []).map(esc).join('<br>')}</div></div>` : '',
   EVENT_INFO_BLOCK: [CFG.dateText, (CFG.venueLines || []).join(' ')].filter(Boolean).length
     ? `<div class="event-info">📅&ensp;${[CFG.dateText, (CFG.venueLines || []).join(' ')].filter(Boolean).map(esc).join('&ensp;|&ensp;')}</div>` : '',
+  MASCOT_IMG: esc((CFG.mascot && CFG.mascot.image) || 'assets/Mascot_hisher.png'),
+  MASCOT_AR: (CFG.mascot && CFG.mascot.aspect) ? String(CFG.mascot.aspect) : '',
   RESULT_MSG: esc(CFG.resultMessage || 'คุณได้รับสินค้าพิเศษ! 🎁'),
   THEME_HEAD: themeFile('head.html'),
   THEME_DECOR: themeFile('decor.html'),

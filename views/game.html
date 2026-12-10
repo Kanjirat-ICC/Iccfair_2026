@@ -403,10 +403,10 @@
     <div class="col-right">
         <div class="wheel-scene">
             <!-- mascot ซ้าย -->
-            <span class="runner">
+            <span class="runner" data-ar="{{MASCOT_AR}}">
                 <span class="r-item follow f2"><img src="assets/Follow_2.png" alt=""></span>
                 <span class="r-item follow f1"><img src="assets/Follow_1.png" alt=""></span>
-                <span class="r-item lead"><span class="speed" aria-hidden="true"><i></i><i></i><i></i></span><img class="mascot-l" src="assets/Mascot_hisher.png" alt=""><span class="dust" aria-hidden="true"><i></i><i></i><i></i></span></span>
+                <span class="r-item lead"><span class="speed" aria-hidden="true"><i></i><i></i><i></i></span><img class="mascot-l" src="{{MASCOT_IMG}}" alt=""><span class="dust" aria-hidden="true"><i></i><i></i><i></i></span></span>
             </span>
 
             <!-- วงล้อ + ฐาน -->
@@ -840,8 +840,8 @@ function launchConfetti(){
     const run = document.querySelector('.runner'); if (!run) return;
     const items = { f2: run.querySelector('.f2'), f1: run.querySelector('.f1') };
     /* สัดส่วน กว้าง/สูง ของแต่ละตัว (เทียบกับความสูงตัวนำ H) และระยะซ้อนกัน */
-    const AR = { lead: 0.71, f1: 0.644 * 0.68, f2: 1.0 * 0.56 }, OVER = 0.08;
-    const packs = [['f2','f1'], ['f1'], []];
+    const AR = { lead: parseFloat(run.dataset.ar) || 0.71, f1: 0.644 * 0.68, f2: 1.0 * 0.56 }, OVER = 0.08;
+    const packs = run.dataset.ar ? [[]] : [['f2','f1'], ['f1'], []];   /* ภาพกลุ่ม = ใช้ภาพเดียว */
     const packAR = ks => AR.lead + ks.reduce((s,k) => s + AR[k] - OVER, 0);
     const apply = (ks, H) => {
         for (const k of ['f1','f2']) items[k].style.display = ks.includes(k) ? '' : 'none';
@@ -861,7 +861,7 @@ function launchConfetti(){
             return { left: x - scrollX, top: y - scrollY, right: x - scrollX + el.offsetWidth, bottom: y - scrollY + el.offsetHeight }; };
         const kids = [...document.querySelectorAll('.col-left .game-title-bar, .col-left .title-main, .col-left .sub-row, .col-left .tagline, .col-left .date-circle')].map(pos);
         const tRight = Math.max(...kids.map(r => r.right)), tBottom = Math.max(...kids.map(r => r.bottom));
-        const maxH = Math.min(320, window.innerHeight * 0.45);
+        const maxH = Math.min(run.dataset.ar ? 300 : 320, window.innerHeight * 0.45);
         for (const ks of packs) {
             for (let H = maxH; H >= 120; H -= 4) {
                 const left = right - H * packAR(ks) - (ks.length ? 0 : H * 0.22), top = bottom - H - BOB;   /* 0.22 = เส้นความเร็วด้านหลัง */

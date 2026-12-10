@@ -439,3 +439,30 @@ body{
 .result-congrats{ color:#fff !important; -webkit-text-stroke-color:var(--pink) !important; text-shadow:0 .08em 0 var(--pink-dk) !important; }
 .result-img-wrap{ border-color:var(--pink) !important; }
 .reg-prize-grid{ grid-template-columns:repeat(var(--cols,6),1fr) !important; }
+
+/* ═════════ ตุ๊กตากลุ่ม His&Her (ยืนข้างวงล้อ) ═════════ */
+.runner[data-ar] .follow, .runner[data-ar] .speed, .runner[data-ar] .dust{ display:none !important; }
+.runner[data-ar] .lead{ animation:popIn2 .8s cubic-bezier(.34,1.56,.64,1) .2s both !important; }
+.runner[data-ar] .lead img{ animation:groupBob 2.4s ease-in-out infinite !important; transform-origin:50% 100%; }
+@keyframes groupBob{ 0%,100%{ transform:translateY(0) scale(1,1); } 45%{ transform:translateY(-8px) scale(.99,1.02); } 55%{ transform:translateY(-8px) scale(.99,1.02); } }
+.wheel-scene.spinning .runner[data-ar] .lead img{ animation:groupHop .36s ease-in-out infinite !important; }
+@keyframes groupHop{ 0%,100%{ transform:translateY(0) scale(1.02,.97); } 50%{ transform:translateY(-14px) scale(.98,1.03); } }
+.wheel-scene.celebrating .runner[data-ar] .lead img{ animation:mascotCheer .55s cubic-bezier(.34,1.56,.64,1) 3 !important; }
+
+/* ═════════ โลโก้ His&Her ใหญ่ชัด (จุดเด่นของหน้า) ═════════ */
+.col-left .game-title-bar, .reg .game-badge{
+  background:none !important; border:0 !important; box-shadow:none !important; padding:0 !important;
+  animation:popIn2 .8s cubic-bezier(.34,1.56,.64,1) both !important; }
+.col-left .game-title-bar .lucky-spin-text:empty, .reg .game-badge .game-badge-text:empty{ display:none; }
+.col-left .game-title-bar .hw-wrap, .reg .game-badge .hw{ background:none !important; padding:0 !important; border-radius:0 !important; }
+.col-left .game-title-bar .hw-wrap img, .reg .game-badge .hw img{
+  height:auto !important; width:clamp(200px,72cqw,420px) !important; max-width:100%;
+  border-radius:16px; box-shadow:0 0 0 5px #fff, 0 10px 0 5px rgba(10,22,48,.35), 0 18px 34px rgba(10,22,48,.45); }
+.reg .game-badge .hw img{ width:clamp(220px,26vw,340px) !important; }
+.col-left .game-title-bar{ margin-bottom:clamp(14px,2.4vh,26px) !important; }
+@media (orientation: portrait){
+  .col-left .game-title-bar .hw-wrap img{ width:clamp(180px,46vw,380px) !important; }
+}
+@media (max-width:520px){
+  .col-left .game-title-bar .hw-wrap img, .reg .game-badge .hw img{ width:min(62vw,240px) !important; }
+}
