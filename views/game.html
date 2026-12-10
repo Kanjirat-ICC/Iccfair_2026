@@ -381,7 +381,7 @@
             <span class="hw-wrap">
                 <img src="assets/hisher.svg" alt="His&Her Plus Point">
             </span>
-            <span class="lucky-spin-text">Lucky Spin</span>
+            <span class="lucky-spin-text">{{GAME_BADGE_TEXT}}</span>
         </div>
 
         <!-- SECONDARY: event name -->
@@ -393,11 +393,7 @@
             </div>
             <div class="middle-row">
                 <span class="tagline">{{TAGLINE}}</span>
-                <div class="date-circle">
-                    <div class="date-num">{{DATE_NUM}}</div>
-                    <div class="date-month">{{DATE_MONTH}}</div>
-                    <div class="date-venue">{{VENUE_HTML}}</div>
-                </div>
+                {{DATE_BLOCK}}
             </div>
         </div>
 
@@ -461,7 +457,7 @@ if (!MEMBER_ID) { window.location.replace('index.html'); }
    PRODUCT DATA  (10 segments, alternating M100 / C100M67K38)
 ════════════════════════════════════════════════════════════ */
 const PRODUCTS = {{PRODUCTS_JSON}};
-const SEG_COLORS = ['#EC008C', '#00349E'];   // M100 | C100M67K38
+const SEG_COLORS = ['#E80E8A', '#1D4077'];   // His&Her: ชมพู E80E8A | น้ำเงิน 1D4077
 const PRODUCT_BY_NAME = PRODUCTS.reduce((map, product) => {
     map[product.name] = product;
     return map;

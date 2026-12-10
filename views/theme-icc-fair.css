@@ -372,3 +372,4 @@ html,body{ overflow-x:hidden; }
   .lucky-spin-text{ font-size:clamp(1em,7.4cqw,2.3em) !important; }
   .hw-wrap img{ height:clamp(18px,8cqw,44px) !important; }
 }
+.reg-prize-grid{ grid-template-columns:repeat(var(--cols,6),1fr) !important; }

@@ -71,6 +71,11 @@ const vars = {
   DATE_NUM: esc(CFG.dateNum),
   DATE_MONTH: esc(CFG.dateMonth),
   VENUE_HTML: (CFG.venueLines || []).map(esc).join('<br>'),
+  GAME_BADGE_TEXT: esc(CFG.gameBadgeText ?? 'Lucky Spin'),
+  DATE_BLOCK: (CFG.dateNum || CFG.dateMonth || (CFG.venueLines || []).length)
+    ? `<div class="date-circle"><div class="date-num">${esc(CFG.dateNum || '')}</div><div class="date-month">${esc(CFG.dateMonth || '')}</div><div class="date-venue">${(CFG.venueLines || []).map(esc).join('<br>')}</div></div>` : '',
+  EVENT_INFO_BLOCK: [CFG.dateText, (CFG.venueLines || []).join(' ')].filter(Boolean).length
+    ? `<div class="event-info">📅&ensp;${[CFG.dateText, (CFG.venueLines || []).join(' ')].filter(Boolean).map(esc).join('&ensp;|&ensp;')}</div>` : '',
   RESULT_MSG: esc(CFG.resultMessage || 'คุณได้รับสินค้าพิเศษ! 🎁'),
   THEME_HEAD: themeFile('head.html'),
   THEME_DECOR: themeFile('decor.html'),
@@ -83,6 +88,7 @@ async function render(file) {
   const v = {
     ...vars,
     PRIZE_COUNT: String(prizes.length),
+    PRIZE_COLS: String(Math.min(8, Math.max(4, Math.ceil(prizes.length / 2)))),   /* จัดการ์ดรางวัลเป็น 2 แถว */
     PRIZE_GRID: prizes.map(p => `<figure class="reg-prize"><img src="${esc(prizeImages(p).wheel)}" alt="${esc(p.name)}" loading="lazy"></figure>`).join(''),
     PRODUCTS_JSON: JSON.stringify(prizes.map(p => ({ ...prizeImages(p), name: p.name }))).replace(/</g, '\\u003c'),
   };

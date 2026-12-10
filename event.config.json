@@ -1,17 +1,18 @@
 {
-  "_note": "ข้อมูลงาน I.C.C. 27th Fair & Fest — รายการรางวัลอัปเดตแล้ว (20 พ.ย. 69) แต่ stock ทุกรายการเป็นค่าสมมติ 100 ชิ้น ต้องแก้เป็นจำนวนจริงก่อน deploy",
+  "_note": "ตั้งค่าแบบกลาง (ไม่ผูกกับงานใด) ธีมสี His&Her — ถ้าจะใช้กับงานเฉพาะ ใส่ชื่องาน/วันที่ได้ที่นี่ ช่องที่เว้นว่างจะไม่แสดง",
 
-  "theme": "icc-fair",
+  "theme": "hisher",
 
-  "pageTitle": "I.C.C. 27th Fair & Fest",
-  "titleMain": "I.C.C.",
-  "titleSub": "FAIR & FEST",
-  "badgeLines": ["27th"],
-  "tagline": "ช้อปมาราธอน แลกคะแนนสุดคุ้ม",
+  "pageTitle": "His&Her Lucky Spin",
+  "gameBadgeText": "สมาชิกลุ้นรางวัล",
+  "titleMain": "LUCKY",
+  "titleSub": "SPIN",
+  "badgeLines": [],
+  "tagline": "หมุนวงล้อ ลุ้นรับรางวัลพิเศษ",
 
-  "dateText": "5–6 ธ.ค. 69 · ช้อปยาว 26 ชั่วโมง",
-  "dateNum": "5–6",
-  "dateMonth": "ธ.ค. 69",
+  "dateText": "",
+  "dateNum": "",
+  "dateMonth": "",
   "venueLines": [],
 
   "resultMessage": "คุณได้รับสินค้าพิเศษ! 🎁",

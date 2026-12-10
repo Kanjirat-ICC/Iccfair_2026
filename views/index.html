@@ -174,14 +174,14 @@
     </div>
     <div class="reg-prizes">
       <p class="reg-prizes-head">สมาชิก HIS&amp;HER ลุ้นรับรางวัลพิเศษ</p>
-      <div class="reg-prize-grid">{{PRIZE_GRID}}</div>
+      <div class="reg-prize-grid" style="--cols:{{PRIZE_COLS}}">{{PRIZE_GRID}}</div>
     </div>
   </div>
 
   <div class="card">
     <div class="game-badge">
         <span class="hw"><img src="assets/hisher.svg" alt="His&Her"></span>
-        <span class="game-badge-text">Lucky Spin</span>
+        <span class="game-badge-text">{{GAME_BADGE_TEXT}}</span>
     </div>
 
     <label class="form-label" for="memberId">กรอกรหัสสมาชิก His &amp; Her Plus Point</label>
@@ -202,9 +202,7 @@
         เข้าร่วมสนุก!&ensp;🎡
     </button>
 
-    <div class="event-info">
-        📅&ensp;{{EVENT_INFO}}
-    </div>
+    {{EVENT_INFO_BLOCK}}
   </div>
 </div>
 
