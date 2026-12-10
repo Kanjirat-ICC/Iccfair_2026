@@ -474,8 +474,8 @@ const PORTRAIT = window.innerHeight > window.innerWidth;
 /* ขนาดวงล้อ: ให้พอดีจอ ทั้งวงล้อ + ไฟรอบวง (60px) + ปุ่มหมุน ต้องอยู่ในจอเสมอ */
 const SIZE = (() => {
     const vw = window.innerWidth, vh = window.innerHeight;
-    const NARROW = vw <= 520;                                     /* มือถือ: ให้วงล้อใหญ่เป็นหลัก */
-    const RING = NARROW ? 36 : 64, BTN = NARROW ? 84 : 100;                                   /* ไฟรอบวงล้อ / ปุ่ม + ระยะห่าง */
+    const NARROW = vw <= 520, SHORT = !(vh > vw) && vh <= 520;    /* SHORT = มือถือแนวนอน */                                     /* มือถือ: ให้วงล้อใหญ่เป็นหลัก */
+    const RING = (NARROW || SHORT) ? 36 : 64, BTN = NARROW ? 84 : SHORT ? 62 : 100;                                   /* ไฟรอบวงล้อ / ปุ่ม + ระยะห่าง */
     if (PORTRAIT) {
         const titleH = document.querySelector('.col-left')?.offsetHeight || 0;
         const gap = NARROW ? 50 : Math.min(70, Math.max(30, vh * 0.05));          /* ระยะห่างหัวข้อ-วงล้อ (.main-layout gap) */
@@ -483,7 +483,7 @@ const SIZE = (() => {
         return Math.max(200, Math.min(Math.floor(vw - RING - (NARROW ? 6 : 24)), Math.floor(byH), 900));
     }
     const colW = (document.querySelector('.col-right')?.clientWidth || vw * 0.7) - 20;
-    const byH = vh - RING - BTN - Math.max(40, vh * 0.06);
+    const byH = vh - RING - BTN - (SHORT ? 40 : Math.max(40, vh * 0.06));
     return Math.max(220, Math.min(Math.floor(colW - RING - 16), Math.floor(byH), 900));
 })();
 const canvas = document.getElementById('wheelCanvas');
@@ -499,7 +499,7 @@ const CX = SIZE/2, CY = SIZE/2, R = CX - 4;
 
 /* Outer ring */
 const outerRingEl = document.getElementById('outerRing');
-const NARROW_UI = window.innerWidth <= 520, RPAD = NARROW_UI ? 10 : 14, LPAD = NARROW_UI ? 17 : 30;
+const NARROW_UI = window.innerWidth <= 520 || (window.innerHeight < window.innerWidth && window.innerHeight <= 520), RPAD = NARROW_UI ? 10 : 14, LPAD = NARROW_UI ? 17 : 30;
 outerRingEl.style.cssText += `width:${SIZE+RPAD*2}px;height:${SIZE+RPAD*2}px;left:-${RPAD}px;top:-${RPAD}px;`;
 
 /* Bulb lights */
@@ -836,6 +836,25 @@ function launchConfetti(){
     }
 }
 
+/* ── ปรับตามอุปกรณ์: หมุนจอ / ย่อขยายหน้าต่าง → จัดหน้าใหม่ (ไม่ทำระหว่างวงล้อกำลังหมุน หรือกำลังโชว์รางวัล) ── */
+(function relayoutOnResize(){
+    const W0 = window.innerWidth, H0 = window.innerHeight, P0 = H0 > W0;
+    let timer = null;
+    const check = () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+            const w = window.innerWidth, h = window.innerHeight;
+            const rotated = (h > w) !== P0;
+            const changed = Math.abs(w - W0) > 40 || Math.abs(h - H0) > 120;   /* ไม่สนแถบที่อยู่ของมือถือที่ยุบ/ขยายตอนเลื่อน */
+            if (!(rotated || changed)) return;
+            if (spinning || document.getElementById('resultOverlay').classList.contains('show')) { check(); return; }
+            location.reload();
+        }, 350);
+    };
+    window.addEventListener('resize', check);
+    window.addEventListener('orientationchange', check);
+})();
+
 /* ── วางขบวนแมววิ่ง: His&Her นำหน้า ตัวอื่นวิ่งตามหลัง
       ไม่ดันวงล้อ/ปุ่มให้เยื้อง ไม่บังวงล้อ ไม่ทับหัวข้อ ── */
 (function placeRunner(){
@@ -852,6 +871,7 @@ function launchConfetti(){
     const wheelBox = document.getElementById('wheelWrap').getBoundingClientRect();
     const BOB = 22;                                               /* เผื่อระยะเด้งตอนวิ่ง */
 
+    if (!PORTRAIT && window.innerHeight <= 520) { run.style.setProperty('display', 'none', 'important'); return; }   /* มือถือแนวนอน: ไม่มีที่ ให้วงล้อเต็มที่ */
     if (!PORTRAIT) {
         /* จอแนวนอน: วิ่งอยู่ข้างวงล้อ ชิดฐาน */
         document.querySelector('.wheel-center').appendChild(run);

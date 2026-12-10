@@ -484,3 +484,16 @@ body{
   .light-dot{ width:8px !important; height:8px !important; }
   .hh-stripe{ display:none; }
 }
+
+/* ═════════ มือถือแนวนอน (จอเตี้ย) ═════════ */
+@media (orientation: landscape) and (max-height:520px){
+  .main-layout{ padding:30px 10px 6px !important; min-height:100vh; min-height:100dvh; align-items:center; }
+  .col-left{ flex:0 0 34% !important; }
+  .col-right{ flex:0 0 66% !important; }
+  .col-left .game-title-bar .hw-wrap img{ width:clamp(130px,60cqw,230px) !important; }
+  .col-left .game-title-bar{ margin-bottom:10px !important; }
+  .btn-area{ margin-top:6px !important; }
+  #spinBtn{ padding:8px 36px !important; font-size:1.05em !important; }
+  .light-dot{ width:8px !important; height:8px !important; }
+  .pointer-wrap{ top:-30px !important; } .pointer-head{ border-left-width:18px !important; border-right-width:18px !important; border-top-width:38px !important; }
+}
