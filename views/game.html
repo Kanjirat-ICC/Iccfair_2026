@@ -719,7 +719,7 @@ async function spin(){
     } catch (err) {
         spinning=false;
         spinBtn.disabled=false;
-        spinBtn.textContent='หมุนเลย! 🎯';
+        spinBtn.textContent='กดหมุนเลย! 🎯';
         if (err.status === 409 && err.data?.played) {
             alert(`รหัสนี้เคยร่วมกิจกรรมแล้ว (ได้รับ: ${err.data.product})`);
             sessionStorage.removeItem('memberId');
@@ -742,7 +742,7 @@ async function spin(){
     if (targetSeg < 0) {
         spinning=false;
         spinBtn.disabled=false;
-        spinBtn.textContent='หมุนเลย! 🎯';
+        spinBtn.textContent='กดหมุนเลย! 🎯';
         alert('ไม่พบสินค้าที่ได้รับบนวงล้อ กรุณาโหลดหน้าใหม่');
         return;
     }
