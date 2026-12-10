@@ -474,12 +474,13 @@ const PORTRAIT = window.innerHeight > window.innerWidth;
 /* ขนาดวงล้อ: ให้พอดีจอ ทั้งวงล้อ + ไฟรอบวง (60px) + ปุ่มหมุน ต้องอยู่ในจอเสมอ */
 const SIZE = (() => {
     const vw = window.innerWidth, vh = window.innerHeight;
-    const RING = 64, BTN = 100;                                   /* ไฟรอบวงล้อ / ปุ่ม + ระยะห่าง */
+    const NARROW = vw <= 520;                                     /* มือถือ: ให้วงล้อใหญ่เป็นหลัก */
+    const RING = NARROW ? 36 : 64, BTN = NARROW ? 84 : 100;                                   /* ไฟรอบวงล้อ / ปุ่ม + ระยะห่าง */
     if (PORTRAIT) {
         const titleH = document.querySelector('.col-left')?.offsetHeight || 0;
-        const gap = Math.min(70, Math.max(30, vh * 0.05));          /* ระยะห่างหัวข้อ-วงล้อ (.main-layout gap) */
-        const byH = vh - titleH - RING - BTN - vh * 0.08 - gap - 30; /* 30 = ฐานวงล้อ */
-        return Math.max(200, Math.min(Math.floor(vw - RING - 24), Math.floor(byH), 900));
+        const gap = NARROW ? 50 : Math.min(70, Math.max(30, vh * 0.05));          /* ระยะห่างหัวข้อ-วงล้อ (.main-layout gap) */
+        const byH = vh - titleH - RING - BTN - (NARROW ? vh * 0.04 : vh * 0.08) - gap - (NARROW ? 18 : 30); /* 30 = ฐานวงล้อ */
+        return Math.max(200, Math.min(Math.floor(vw - RING - (NARROW ? 6 : 24)), Math.floor(byH), 900));
     }
     const colW = (document.querySelector('.col-right')?.clientWidth || vw * 0.7) - 20;
     const byH = vh - RING - BTN - Math.max(40, vh * 0.06);
@@ -498,12 +499,13 @@ const CX = SIZE/2, CY = SIZE/2, R = CX - 4;
 
 /* Outer ring */
 const outerRingEl = document.getElementById('outerRing');
-outerRingEl.style.cssText += `width:${SIZE+28}px;height:${SIZE+28}px;left:-14px;top:-14px;`;
+const NARROW_UI = window.innerWidth <= 520, RPAD = NARROW_UI ? 10 : 14, LPAD = NARROW_UI ? 17 : 30;
+outerRingEl.style.cssText += `width:${SIZE+RPAD*2}px;height:${SIZE+RPAD*2}px;left:-${RPAD}px;top:-${RPAD}px;`;
 
 /* Bulb lights */
 const lightsRing = document.getElementById('lightsRing');
-const LR = (SIZE+60)/2;
-lightsRing.style.cssText += `width:${SIZE+60}px;height:${SIZE+60}px;left:-30px;top:-30px;`;
+const LR = (SIZE+LPAD*2)/2;
+lightsRing.style.cssText += `width:${SIZE+LPAD*2}px;height:${SIZE+LPAD*2}px;left:-${LPAD}px;top:-${LPAD}px;`;
 const LC = ['#FF6348','#FFD700','#7BED9F','#70A1FF','#FF6B9D','#FF9F43'];
 for(let i=0;i<24;i++){
     const a=2*Math.PI/24*i-Math.PI/2, dot=document.createElement('div');

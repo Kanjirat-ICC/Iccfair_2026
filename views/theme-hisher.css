@@ -466,3 +466,21 @@ body{
 @media (max-width:520px){
   .col-left .game-title-bar .hw-wrap img, .reg .game-badge .hw img{ width:min(62vw,240px) !important; }
 }
+
+/* ═════════ มือถือ: วงล้อเป็นหลัก หัวข้อย่อเหลือแถวเดียว ═════════ */
+@media (max-width:520px) and (orientation: portrait){
+  .main-layout{ padding:max(10px,2vh) 6px 12px !important; gap:50px !important; justify-content:center !important; min-height:100vh; min-height:100dvh; }   /* 50px = ที่ว่างให้ลูกศรชี้ด้านบนวงล้อ */
+  .col-left{ flex-direction:row !important; align-items:center !important; justify-content:center !important; gap:12px; padding:0 !important; font-size:16px !important; }
+  .col-left .game-title-bar{ margin:0 !important; flex-shrink:0; }
+  .col-left .game-title-bar .hw-wrap img{ width:clamp(108px,32vw,150px) !important; border-radius:10px; box-shadow:0 0 0 3px #fff,0 6px 14px rgba(10,22,48,.45) !important; }
+  .col-left .ev-header{ width:auto !important; text-align:left; }
+  .col-left .title-main{ font-size:clamp(2.1em,11vw,2.9em) !important; }
+  .col-left .sub-row{ justify-content:flex-start !important; margin-top:0 !important; }
+  .col-left .title-sub{ font-size:clamp(1.1em,6vw,1.6em) !important; }
+  .col-left .middle-row{ display:none !important; }
+  .col-right{ padding:0 !important; }
+  .btn-area{ margin-top:10px !important; }
+  #spinBtn{ padding:12px 44px !important; font-size:1.2em !important; }
+  .light-dot{ width:8px !important; height:8px !important; }
+  .hh-stripe{ display:none; }
+}
